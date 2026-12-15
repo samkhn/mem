@@ -51,13 +51,13 @@ private:
     }
     // what is this doing?
     block_size = (block_size + align - 1) & ~(align - 1);
-    uintptr_t start = ((uintptr_t)buffer + align - 1) & ~(align - 1);
+    uintptr_t start = ((uintptr_t)buffer + align - 1) & ~(uintptr_t)(align - 1);
     size_t lost = (size_t)(start - (uintptr_t)buffer);
     this->memory_ = (void *)start;
     this->block_size_ = block_size;
     this->block_count_ = (buffer_size - lost) / block_size;
     this->free_list_ = nullptr;
-    for (size_t i = this->block_count_; i > 0; i--) {
+    for (size_t i = this->block_count_; i-- > 0;) {
       void **block = (void **)((char *)this->memory_ + i * block_size);
       *block = this->free_list_;
       this->free_list_ = block;
