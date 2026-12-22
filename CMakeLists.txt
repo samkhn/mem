@@ -28,8 +28,9 @@ function (add_memcheck_target base_target)
     -g
     -fno-omit-frame-pointer
     -fsanitize=address,leak,undefined
+    -fno-sanitize-recover=undefined
   )
-  target_link_options(${mem_target} PRIVATE -fsanitize=address,leak,undefined)
+  target_link_options(${mem_target} PRIVATE -fsanitize=address,leak,undefined -fno-sanitize-recover=undefined)
   add_custom_target(run_${mem_target}
     COMMAND ${CMAKE_COMMAND} -E env ASAN_OPTIONS=detect_leaks=1 $<TARGET_FILE:${mem_target}> ${ARGN}
     DEPENDS ${mem_target}
